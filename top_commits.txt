@@ -1,0 +1,91 @@
+=== Pull Requests sorted by C/C++ files changed ===
+
+PR # 7895 | C/C++ files:  33 /  33 | Commits:  1 | Head SHA: 639d7354555ab22d15252cd1c3a763c72b3430fc | cleaned up includes based on include-what-you-use
+    https://github.com/danmar/cppcheck/pull/7895
+
+PR # 7889 | C/C++ files:  28 /  28 | Commits:  1 | Head SHA: 8cbbb99a572db263d43f5219fe9d42b76d2bf75e | testrunner: removed unnecessary default constructors from test options
+    https://github.com/danmar/cppcheck/pull/7889
+
+PR # 7944 | C/C++ files:  17 /  17 | Commits:  3 | Head SHA: 3a2a676f57d650c9b3fc4bd5d0ac6baa681f9ace | testrunner: several cleanups
+    https://github.com/danmar/cppcheck/pull/7944
+
+PR # 7904 | C/C++ files:  17 /  19 | Commits: 25 | Head SHA: 6c036ca96e8d9055828e035e5857c112bbd7477d | Fix #14206 --showtime does not account for addons
+    https://github.com/danmar/cppcheck/pull/7904
+
+PR # 7938 | C/C++ files:  16 /  18 | Commits:  8 | Head SHA: 9f0b7c03cb1d3473ec25e0fc290d17fd43a030a5 | ignore all other suppressions when `UNUSEDFUNCTION_ONLY` hack is active / selfcheck.yml: enabled `information` messages
+    https://github.com/danmar/cppcheck/pull/7938
+
+PR # 7985 | C/C++ files:  12 /  13 | Commits: 10 | Head SHA: d4771b7a4a7d5001aef627b3e9d2b306041540f6 | Fix #14011 (crash: GUI crash when trying to hide a result from xml file)
+    https://github.com/danmar/cppcheck/pull/7985
+
+PR # 7925 | C/C++ files:   9 /  12 | Commits:  2 | Head SHA: d6dc893005858636dcf8fae1e613aa87188fb608 | fixed #13663/#14232 - reworked `unmatchedSuppression` exclusion logic / do not report `misra-*` or `premium-*` suppressions when they are not enabled
+    https://github.com/danmar/cppcheck/pull/7925
+
+PR # 7903 | C/C++ files:   9 /   9 | Commits:  1 | Head SHA: 4b9323f6a6b5e96c4fd0d077209b9a89527749f4 | store reference of associated tokenlist in `Preprocessor`
+    https://github.com/danmar/cppcheck/pull/7903
+
+PR # 8010 | C/C++ files:   7 /   8 | Commits:  1 | Head SHA: ac7ac11d83aa622d375814f07072ef40c373e84a | properly guard `{Process|Thread}Executor` implementations
+    https://github.com/danmar/cppcheck/pull/8010
+
+PR # 7980 | C/C++ files:   7 /  10 | Commits:  2 | Head SHA: 80841c3fca8952b08e8e200f76eb3e9c2dbbdcb7 | Fix #11824 (Option --max-configs has no effect if -D is used)
+    https://github.com/danmar/cppcheck/pull/7980
+
+PR # 7966 | C/C++ files:   7 /  10 | Commits:  1 | Head SHA: cf5db645ff353f068a974f74497b40e4058c4932 | fixed #14275 - map simplecpp errors to individual IDs
+    https://github.com/danmar/cppcheck/pull/7966
+
+PR # 7958 | C/C++ files:   6 /   6 | Commits:  5 | Head SHA: 4f2f811ea0dd41e6bb64b0d0883a194b21187705 | Tokenizer: removed some friend class declarations / cleaned up member access
+    https://github.com/danmar/cppcheck/pull/7958
+
+PR # 7919 | C/C++ files:   6 /   6 | Commits:  1 | Head SHA: e1b09af42da6b33c62855db050ae377d5c5a0ff8 | testrunner: some settings cleanups
+    https://github.com/danmar/cppcheck/pull/7919
+
+PR # 7900 | C/C++ files:   6 /   6 | Commits:  7 | Head SHA: e7171acfdc882036cf674cd5e516025a65d51422 | Fix #13729, #13856, #13860 Remove unused error IDs
+    https://github.com/danmar/cppcheck/pull/7900
+
+PR # 7968 | C/C++ files:   5 /   6 | Commits:  1 | Head SHA: 47264d9a6ff2ee2d4cee7085c4dfda9de72057da | fixed #14265 - added column information to some simplecpp errors
+    https://github.com/danmar/cppcheck/pull/7968
+
+PR # 7960 | C/C++ files:   5 /   7 | Commits:  3 | Head SHA: e287f2453dfa2fbfddda2fc878a6aa15964edbe2 | got rid of duplicated error reporting code in `CppCheck::checkInternal()` / cleanups
+    https://github.com/danmar/cppcheck/pull/7960
+
+PR # 7941 | C/C++ files:   5 /   5 | Commits:  5 | Head SHA: 609e41ff7fc573cb0cb521ee87b8d29e60896b58 | fix #14207: GUI: write proper error messages when project import fails
+    https://github.com/danmar/cppcheck/pull/7941
+
+PR # 8003 | C/C++ files:   4 /   9 | Commits:  3 | Head SHA: cd2e3a471fe1b9380a8dd5d8094efc45c38d1d66 | fixed #14198 - cleaned up usage of Windows-specific architecture macros in Visual Studio builds
+    https://github.com/danmar/cppcheck/pull/8003
+
+PR # 7987 | C/C++ files:   4 /   5 | Commits:  4 | Head SHA: dd6dc4d2a03d029b7239da40cd672bbf97431039 | Refs #14294: Fix FN constParameterPointer for cast to integer
+    https://github.com/danmar/cppcheck/pull/7987
+
+PR # 7967 | C/C++ files:   4 /   5 | Commits: 13 | Head SHA: ecb1cf2cd078be32aca488475718a14d712d74d5 | Fix #13825 (toomanyconfigs lacks file information)
+    https://github.com/danmar/cppcheck/pull/7967
+
+PR # 7937 | C/C++ files:   4 /   4 | Commits: 10 | Head SHA: 35fd6772ef0f81bc79b9936183ebdd82d23723c1 | Fix  #14247 FN returnDanglingLifetime with designated initializer 
+    https://github.com/danmar/cppcheck/pull/7937
+
+PR # 7915 | C/C++ files:   4 /   5 | Commits:  2 | Head SHA: cd17eb71d9eb251b2b960d8b38b422313de27de6 | Fix #14225 (addons; add optional "hash" attribute for warning messages)
+    https://github.com/danmar/cppcheck/pull/7915
+
+PR # 7899 | C/C++ files:   4 /   4 | Commits:  2 | Head SHA: e3e236991cdddc2097a523d24e05499303874bed | testrunner: pass buffers to `simplecpp::TokenList()` without size parameter
+    https://github.com/danmar/cppcheck/pull/7899
+
+PR # 7978 | C/C++ files:   3 /   5 | Commits:  2 | Head SHA: 6ef134b9fef648961312df126c76a30055275ac0 | Fix #12503 (usability: bogus suggestion in functionStatic message)
+    https://github.com/danmar/cppcheck/pull/7978
+
+PR # 7972 | C/C++ files:   3 /   3 | Commits:  1 | Head SHA: 50fb13bdf03cbe859d5b9be2eb54b87cfbf9af4b | got rid of test-only `Directive` constructor
+    https://github.com/danmar/cppcheck/pull/7972
+
+PR # 7969 | C/C++ files:   3 /   3 | Commits:  2 | Head SHA: 32b699feedbaabe06aea51cf6413a500b6e0d218 | fixed #14277 - added separate (non-critical) error ID for invalid inline suppressions
+    https://github.com/danmar/cppcheck/pull/7969
+
+PR # 7965 | C/C++ files:   3 /   5 | Commits:  3 | Head SHA: d12f7ea7ccbc248e858421a2a20d85ed2334e30d | refs #14265: some simplecpp errors might lack column information
+    https://github.com/danmar/cppcheck/pull/7965
+
+PR # 7964 | C/C++ files:   3 /   3 | Commits:  2 | Head SHA: 77abeec8b31db3f1d630b7ccaddf76135ff4f7fd | Fix #14272 (symboldatabase: findFunction match wrong function when there is extra const)
+    https://github.com/danmar/cppcheck/pull/7964
+
+PR # 7959 | C/C++ files:   3 /   3 | Commits:  1 | Head SHA: fabccceb61cc8d205c84ada071036b26943cad18 | small error handling cleanup in `Preprocessor`
+    https://github.com/danmar/cppcheck/pull/7959
+
+PR # 7943 | C/C++ files:   3 /   3 | Commits:  1 | Head SHA: 171bb1839f9288a3a28d1486db70e83fc12951eb | fixed some `Variable copied when it could be moved` Coverity warnings
+    https://github.com/danmar/cppcheck/pull/7943
