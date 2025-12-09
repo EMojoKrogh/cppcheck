@@ -32,19 +32,36 @@ def gh_paginated(url):
         paged_url = f"{url}?page={page}&per_page=100"
         data = gh(paged_url)
 
-        # Defensive check — GitHub returns a list for /files
         if not isinstance(data, list):
             break
 
         results.extend(data)
 
-        # No more pages
         if len(data) < 100:
             break
 
         page += 1
 
     return results
+
+# -------------------------------
+# Test file detection helper
+# -------------------------------
+def is_test_file(filename):
+    lower = filename.lower()
+
+    # Directory-based test detection
+    if "/test/" in lower or "/tests/" in lower:
+        return True
+
+    # File name patterns commonly used in C++ tests
+    test_suffixes = [
+        "_test.cpp", "_test.cc", "_test.cxx",
+        ".test.cpp", ".test.cc", ".test.cxx",
+        "_unittest.cpp", "_unittest.cc", "_unittest.cxx",
+    ]
+
+    return any(lower.endswith(suf) for suf in test_suffixes)
 
 # -------------------------------
 # Fetch merged PRs targeting main
@@ -78,32 +95,34 @@ for pr in merged_prs:
     files_url = f"https://api.github.com/repos/{OWNER}/{REPO}/pulls/{pr_number}/files"
     files = gh_paginated(files_url)
 
+    # Only non-test C++ files
     cpp_files = [
         f for f in files
         if f["filename"].lower().endswith(CPP_EXTS)
+        and not is_test_file(f["filename"])          # <-- NEW RULE
     ]
 
     results.append({
         "number": pr_number,
         "title": pr_title,
-        "cpp_files": len(cpp_files),
+        "cpp_files": len(cpp_files),        # non-test C++ files only
         "total_files": len(files),
         "commits": commit_count,
         "head_sha": head_sha,
         "url": pr["html_url"],
     })
 
-# Sort by most C/C++ files changed
+# Sort by most non-test C/C++ files changed
 results.sort(key=lambda x: x["cpp_files"], reverse=True)
 
 # -------------------------------
 # Display results
 # -------------------------------
-print("\n=== Pull Requests sorted by C/C++ files changed ===\n")
+print("\n=== Pull Requests sorted by NON-TEST C/C++ files changed ===\n")
 for r in results[:30]:
     print(
         f"PR #{r['number']:5d} | "
-        f"C/C++ files: {r['cpp_files']:3d} / {r['total_files']:3d} | "
+        f"Non-test C/C++ files: {r['cpp_files']:3d} / {r['total_files']:3d} | "
         f"Commits: {r['commits']:2d} | "
         f"Head SHA: {r['head_sha']} | "
         f"{r['title']}\n    {r['url']}\n"
