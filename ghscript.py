@@ -50,18 +50,22 @@ def gh_paginated(url):
 def is_test_file(filename):
     lower = filename.lower()
 
-    # Directory-based test detection
-    if "/test/" in lower or "/tests/" in lower:
+    # directory-based detection
+    if lower.startswith("test/") or "/test/" in lower or "/tests/" in lower:
         return True
 
-    # File name patterns commonly used in C++ tests
+    # filename-based detection (suffixes)
     test_suffixes = [
         "_test.cpp", "_test.cc", "_test.cxx",
         ".test.cpp", ".test.cc", ".test.cxx",
         "_unittest.cpp", "_unittest.cc", "_unittest.cxx",
     ]
 
-    return any(lower.endswith(suf) for suf in test_suffixes)
+    if any(lower.endswith(suf) for suf in test_suffixes):
+        return True
+
+    return False
+
 
 # -------------------------------
 # Fetch merged PRs targeting main
